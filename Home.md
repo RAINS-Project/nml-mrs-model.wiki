@@ -44,7 +44,7 @@ MRML reuses NML Resources **_nml:Topology_**, **_nml:Node_**, **_nml:Port_** **_
 
 MRML absorbs a few NML Services such as **_nml:SwitchingService_** and **_nml:AdaptationService_** and defines much rich set of Services, including **_mrs:HypervisorService_**, **_mrs:StorageService_**, **_mrs:BlockStorageService_**, **_mrs:ObjectStorageService_**, **_mrs:RoutingService_**, **_mrs:OpenflowService_**, **_mrs:DataTransferService_** etc. These Services are associated with the Resources to carry dynamic states, characteristics and statistics. Operations are applied to the services including changing states, adding and removing virtual resources and overlay services. 
 
-* [MRML Schema OWL] (https://github.com/MAX-UMD/NML-MRML/blob/master/schema/rdf-owl/nml-mrs-ext-v2.owl) 
+* [MRML Schema OWL] (https://github.com/RAINS-Project/nml-mrs-model/blob/master/schema/rdf-owl/nml-mrs-ext-v2.owl) 
 
 #### Provider Network Topology
 
@@ -57,8 +57,8 @@ MRML absorbs a few NML Services such as **_nml:SwitchingService_** and **_nml:Ad
 5. If modeling layer-3 or openflow services is required, the provider should define them based on the (**_mrs:RoutingService_** -> **_mrs:RoutingTable_** -> **_mrs:Route_**) hierarchy or the (**_mrs:OpenflowService_** -> **_mrs:FlowTable_** -> **_mrs:Flow_** -> **_mrs:FlowRule_**) hierarchy. 
 
 ##### Examples
-* [ESNet + I2 Reduced Topologies](https://github.com/MAX-UMD/SENSE-Orchestrator/files/357883/esnet-i2-reduced.ttl.txt)
-* Below is an excerpt from model of [MAX OpenStack Cloud](https://github.com/MAX-UMD/SENSE-Orchestrator/files/357962/max-rvtk-openstack.ttl.txt) virtual networks (Site Clouds section). This illustrates the usage of (**_mrs:RoutingService_** -> **_mrs:RoutingTable_** -> **_mrs:Route_**) hierarchy.
+* [ESNet + I2 Reduced Topologies](https://github.com/RAINS-Project/nml-mrs-model/blob/master/examples/esnet-i2-reduced.ttl.txt)
+* Below is an excerpt from model of [MAX OpenStack Cloud](https://github.com/RAINS-Project/nml-mrs-model/blob/master/examples/max-rvtk-openstack.ttl.txt) virtual networks (Site Clouds section). This illustrates the usage of (**_mrs:RoutingService_** -> **_mrs:RoutingTable_** -> **_mrs:Route_**) hierarchy.
 ```
 <urn:ogf:network:openstack.com:openstack-cloud:vpc=globustest>
         a               nml:Topology ;
@@ -121,8 +121,8 @@ MRML absorbs a few NML Services such as **_nml:SwitchingService_** and **_nml:Ad
 3. Layer-3 inter-domain peering will be based on  **_mrs:RoutingSerivce_** (with **_mrs:type_** property value = _ebgp_) that belongs to border **_nml:Node_** instances. Details of (**_mrs:RoutingService_** -> **_mrs:RoutingTable_** -> **_mrs:Route_**) hierarchy are TBD.
 
 ##### Examples
-* Refer to peering isAlias statements between the above [I2 AL2S](https://github.com/MAX-UMD/SENSE-Orchestrator/files/357883/esnet-i2-reduced.ttl.txt) (Provider Network Topology section) and the below [MAX DRAGON] (https://github.com/MAX-UMD/SENSE-Orchestrator/files/357854/max-dragon-model.ttl.txt) (Site Network Topology section).
-* There is also fake inter-domain connectivity between ESnet and I2 AL2S defined in the above [ESNet + I2 Reduced Topologies](https://github.com/MAX-UMD/SENSE-Orchestrator/files/357883/esnet-i2-reduced.ttl.txt).
+* Refer to peering isAlias statements between the above [I2 AL2S](https://github.com/RAINS-Project/nml-mrs-model/blob/master/examples/esnet-i2-reduced.ttl.txt) (Provider Network Topology section) and the below [MAX DRAGON] (https://github.com/RAINS-Project/nml-mrs-model/blob/master/examples/max-dragon-model.ttl.txt) (Site Network Topology section).
+* There is also fake inter-domain connectivity between ESnet and I2 AL2S defined in the above [ESNet + I2 Reduced Topologies](https://github.com/RAINS-Project/nml-mrs-model/blob/master/examples/esnet-i2-reduced.ttl.txt).
 
 #### Network Virtual Functions
 
@@ -198,7 +198,7 @@ MRML absorbs a few NML Services such as **_nml:SwitchingService_** and **_nml:Ad
 3. Layer-3/BGP routing is often defined at a Site. (**_mrs:RoutingService_** -> **_mrs:RoutingTable_** -> **_mrs:Route_**) statements should be used either directly under the **_nml:Topology_** instance or under a router **_nml:Node_** node. **_mrs:RoutingService_** and **_nml:SwitchingService_** can coexist under the same **_nml:Node_** (converged L2/L3 device).
 
 ##### Examples
-* [MAX DRAGON w/ WIX SDX Topology](https://github.com/MAX-UMD/SENSE-Orchestrator/files/357854/max-dragon-model.ttl.txt)
+* [MAX DRAGON w/ WIX SDX Topology](https://github.com/RAINS-Project/nml-mrs-model/blob/master/examples/max-dragon-model.ttl.txt)
 
 #### Compute and Storage Servers
 
@@ -209,7 +209,7 @@ MRML absorbs a few NML Services such as **_nml:SwitchingService_** and **_nml:Ad
 4. Network interfaces of a Compute or Storage server are modeled as **_nml:BidirectionalPort_** and connected to other **_nml:BidirectionalPort_** instances in the Site network topology through the  **_nml:isAlias_** property. 
 
 ##### Examples
-* [ANL DTN Full Site](https://github.com/MAX-UMD/SENSE-Orchestrator/files/357943/anl-dtn-site.ttl.txt)
+* [ANL DTN Full Site](https://github.com/RAINS-Project/nml-mrs-model/blob/master/examples/anl-dtn-site.ttl.txt)
 * The below is an excerpt for modeling one single DTN node as Storage Server. 
 ```
 <urn:ogf:network:rains.maxgigapop.net:mira-dtn:dtn03.pub.alcf.anl.gov>
@@ -242,7 +242,7 @@ MRML absorbs a few NML Services such as **_nml:SwitchingService_** and **_nml:Ad
 6. Site clouds may provide virtual functions on instantiated VM **_nml:Node_** instances. For example Single Root I/O Virtualization (SR-IOV) interfaces can be modeled through (**_mrs:HypervisorBypassInterfaceService_** -> **_mrs:providesVNic_**). Software switch such as OVS can be modeled through **_nml:SitchingService_**. Software router such as Quagga can be modeled through **_mrs:RoutingService_**.
 
 ##### Examples
-* [MAX OpenStack On Premise Cloud](https://github.com/MAX-UMD/SENSE-Orchestrator/files/357962/max-rvtk-openstack.ttl.txt)
+* [MAX OpenStack On Premise Cloud](https://github.com/RAINS-Project/nml-mrs-model/blob/master/examples/max-rvtk-openstack.ttl.txt)
 * Below is an excerpt for modeling the cloud as nml:Topology with a specific compute host nml:Node and a specific VM nml:Node provided through a specific mrs:HypervisorService.
 ```
 <urn:ogf:network:openstack.com:openstack-cloud>
