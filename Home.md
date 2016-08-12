@@ -32,8 +32,8 @@ Adopting the NML structure, we describe network topology by using three categori
 We extend the NML Base Schema by enhancing the BidirectionalPort with ubiquitous relationships from other NetworkObjects and hierarchical use. We recommend using BidirectionalPort and BidirectionalLink when possible to reduce the complexity of unidirectional Port and PortGroup.
 
 * [OGF NML Base Schema Document] (https://www.ogf.org/documents/GFD.206.pdf)
-* [NML Base Schema OWL] (https://github.com/MAX-UMD/NML-MRML/blob/master/schema/rdf-owl/nml-base.owl)
-* [NML Base Schema Extension OWL] (https://github.com/MAX-UMD/NML-MRML/blob/master/schema/rdf-owl/nml-base-ext.owl)
+* [NML Base Schema OWL] (https://github.com/RAINS-Project/nml-mrs-model/blob/master/schema/rdf-owl/nml-base.owl)
+* [NML Base Schema Extension OWL] (https://github.com/RAINS-Project/nml-mrs-model/blob/master/schema/rdf-owl/nml-base-ext.owl)
     * Adds **_nml:hasBidirectionalPort_** property from **_nml:NetworkObject_** and subclasses to **_nml:BidirectionalPort_**.
     * Adds **_nml:belongsTo_** property as inversion of **_nml:hasTopology_**, **_nml:hasNode_**, **_nml:hasDirectionalPort_** etc. properties.
     * Adds **_nml:serviceProvidedBy_** property as inversion of **_nml:hasService_** property.
